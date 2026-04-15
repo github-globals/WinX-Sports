@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WinX-Sports</title>
+    <link rel="icon" href="image/winx_favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <!-- ログイン画面 -->
+      <section id="screen-login" class="screen auth-screen">
+        <div class="auth-card">
+          <h1 class="auth-logo">WinX-Sports</h1>
+          <p class="auth-subtitle">チーム運営と各アプリの共通基盤</p>
+
+          <form id="loginForm" class="auth-form">
+            <div class="form-row">
+              <label for="loginId">ログインID</label>
+              <input
+                id="loginId"
+                class="input"
+                type="text"
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="loginPassword">パスワード</label>
+              <div class="password-row">
+                <input
+                  id="loginPassword"
+                  class="input"
+                  type="password"
+                  autocomplete="current-password"
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">
+              ログイン
+            </button>
+            <div id="loginError" class="error-text hidden"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- アプリ本体 -->
+      <section id="screen-app" class="screen hidden">
+        <div class="layout">
+          <aside class="sidebar">
+            <div class="sidebar-brand">WinX-Sports</div>
+
+            <nav class="side-nav">
+              <div class="nav-group-label">運用メニュー</div>
+              <button class="nav-btn active" data-view="top">
+                ダッシュボード
+              </button>
+              <button class="nav-btn" data-view="notices">お知らせ情報</button>
+              <button class="nav-btn" data-view="members">メンバー情報</button>
+              <button class="nav-btn" data-view="accounts">
+                アカウント情報
+              </button>
+              <button class="nav-btn" data-view="team">チーム情報</button>
+
+              <div class="nav-group-label nav-group-label-divider">
+                設定メニュー
+              </div>
+              <button class="nav-btn" data-view="generations">期生管理</button>
+              <button class="nav-btn" data-view="seasons">シーズン管理</button>
+              <button class="nav-btn" data-view="roles">権限管理</button>
+              <button class="nav-btn" data-view="apps">利用アプリ設定</button>
+            </nav>
+          </aside>
+
+          <div class="main">
+            <header class="header">
+              <div class="header-left">
+                <button
+                  type="button"
+                  id="mobileMenuBtn"
+                  class="hamburger-btn mobile-only"
+                  aria-label="メニューを開く"
+                  aria-expanded="false"
+                  aria-controls="mobileNavPanel"
+                >
+                  <span class="hamburger-btn-bar"></span>
+                  <span class="hamburger-btn-bar"></span>
+                  <span class="hamburger-btn-bar"></span>
+                </button>
+                <div id="headerTitle" class="header-title"></div>
+              </div>
+
+              <div class="header-right">
+                <div class="header-user-menu">
+                  <button
+                    type="button"
+                    id="headerUserMenuBtn"
+                    class="header-user-btn"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="headerUserMenuPanel"
+                  >
+                    <span class="header-user-icon">👤</span>
+                    <span id="headerUserName" class="header-user-name"></span>
+                    <span class="header-user-caret">▼</span>
+                  </button>
+
+                  <div
+                    id="headerUserMenuPanel"
+                    class="header-user-menu-panel hidden"
+                  >
+                    <button
+                      type="button"
+                      id="headerLogoutBtn"
+                      class="header-user-menu-item"
+                    >
+                      ログアウト
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div id="mobileNavPanel" class="mobile-nav-panel hidden">
+              <div class="mobile-nav-panel-inner">
+                <div class="mobile-nav-list">
+                  <div class="mobile-nav-group-label">運用メニュー</div>
+                  <button class="mobile-nav-btn" data-view="top">
+                    ダッシュボード
+                  </button>
+                  <button class="mobile-nav-btn" data-view="notices">
+                    お知らせ情報
+                  </button>
+                  <button class="mobile-nav-btn" data-view="members">
+                    メンバー情報
+                  </button>
+                  <button class="mobile-nav-btn" data-view="accounts">
+                    アカウント情報
+                  </button>
+                  <button class="mobile-nav-btn" data-view="team">
+                    チーム情報
+                  </button>
+
+                  <div
+                    class="mobile-nav-group-label mobile-nav-group-label-divider"
+                  >
+                    設定メニュー
+                  </div>
+                  <button class="mobile-nav-btn" data-view="generations">
+                    期生管理
+                  </button>
+                  <button class="mobile-nav-btn" data-view="seasons">
+                    シーズン管理
+                  </button>
+                  <button class="mobile-nav-btn" data-view="roles">
+                    権限管理
+                  </button>
+                  <button class="mobile-nav-btn" data-view="apps">
+                    利用アプリ設定
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <main class="page">
+              <!-- ダッシュボード -->
+              <section id="view-top" class="view-section">
+                <h2 class="page-title">ダッシュボード</h2>
+                <p class="page-subtitle">WinX-Sports の共通ポータルです。</p>
+
+                <div id="topArea" class="card-grid dashboard-top-grid">
+                  <article class="card">
+                    <h3>お知らせ</h3>
+                    <div id="topNotices" class="notice-list"></div>
+                  </article>
+
+                  <div class="dashboard-app-panel">
+                    <div id="topAppButtons" class="app-summary-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- チーム情報 -->
+              <section id="view-team" class="view-section hidden">
+                <h2 class="page-title">チーム情報</h2>
+                <p id="teamPageSubtitle" class="page-subtitle">
+                  チーム基本情報を管理します。
+                </p>
+                <div id="teamActionStatus" class="action-status hidden"></div>
+
+                <div class="card">
+                  <div id="teamInfoList" class="info-list"></div>
+                </div>
+              </section>
+
+              <!-- メンバー情報 -->
+              <section id="view-members" class="view-section hidden">
+                <h2 class="page-title">メンバー情報</h2>
+                <p id="membersPageSubtitle" class="page-subtitle">
+                  選手・スタッフの一覧と状態を管理します。個別登録と CSV
+                  での一括登録が可能です。<br />
+                  この画面から登録したメンバーは、アカウントも自動で生成されます。
+                </p>
+                <div id="memberActionStatus" class="action-status hidden"></div>
+
+                <div class="filter-bar">
+                  <input
+                    id="memberKeyword"
+                    class="input filter-keyword"
+                    type="text"
+                    placeholder="氏名で検索"
+                  />
+                  <select id="memberTypeFilter" class="select filter-compact">
+                    <option value="">区分：すべて</option>
+                    <option value="選手">選手</option>
+                    <option value="スタッフ">スタッフ</option>
+                  </select>
+                  <select
+                    id="memberGenerationFilter"
+                    class="select filter-wide"
+                  >
+                    <option value="">期生：すべて</option>
+                  </select>
+                  <select
+                    id="memberSeasonYearFilter"
+                    class="select filter-compact"
+                  >
+                    <option value="">年度：すべて</option>
+                  </select>
+                  <select id="memberStatusFilter" class="select filter-compact">
+                    <option value="">在籍状態：すべて</option>
+                    <option value="在籍">在籍</option>
+                    <option value="休部">休部</option>
+                    <option value="退部">退部</option>
+                    <option value="引退">引退</option>
+                  </select>
+                  <button
+                    type="button"
+                    id="clearMemberFiltersBtn"
+                    class="btn btn-secondary filter-action-btn"
+                  >
+                    クリア
+                  </button>
+                  <button
+                    type="button"
+                    id="memberExportCsvBtn"
+                    class="btn btn-secondary filter-action-btn"
+                  >
+                    CSVエクスポート
+                  </button>
+                  <button
+                    type="button"
+                    id="memberImportCsvBtn"
+                    class="btn btn-secondary filter-action-btn"
+                  >
+                    CSVインポート
+                  </button>
+                  <input
+                    id="memberImportCsvInput"
+                    type="file"
+                    accept=".csv,text/csv"
+                    class="hidden"
+                  />
+                  <button
+                    type="button"
+                    id="openMemberCreateBtn"
+                    class="btn btn-primary filter-action-btn"
+                  >
+                    新規追加
+                  </button>
+                </div>
+
+                <div id="memberTableSummary" class="table-summary"></div>
+                <div class="table-wrap">
+                  <table class="table members-table">
+                    <thead>
+                      <tr>
+                        <th>年度</th>
+                        <th>期生</th>
+                        <th>役割</th>
+                        <th>ユーザー名</th>
+                        <th>背番号</th>
+                        <th>利き腕</th>
+                        <th>利き打ち</th>
+                        <th>ポジション</th>
+                        <th>在籍状態</th>
+                        <th>アカウント</th>
+                        <th>編集</th>
+                        <th>保存</th>
+                        <th>削除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="membersTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- アカウント情報 -->
+              <section id="view-accounts" class="view-section hidden">
+                <h2 class="page-title">アカウント情報</h2>
+                <p id="accountsPageSubtitle" class="page-subtitle">
+                  チーム所属アカウントの一覧と状態を管理します。<br />
+                  メンバー情報で登録した時点でアカウントは発行済みのため、この画面での新規登録は不要です。
+                </p>
+                <div
+                  id="accountActionStatus"
+                  class="action-status hidden"
+                ></div>
+                <div class="filter-bar">
+                  <input
+                    id="accountKeyword"
+                    class="input filter-keyword"
+                    type="text"
+                    placeholder="ユーザー名・ユーザーIDで検索"
+                  />
+                  <select
+                    id="accountGenerationFilter"
+                    class="select filter-wide"
+                  >
+                    <option value="">期生：すべて</option>
+                  </select>
+                  <select id="accountRoleFilter" class="select filter-compact">
+                    <option value="">役割：すべて</option>
+                  </select>
+                  <select
+                    id="accountStatusFilter"
+                    class="select filter-compact"
+                  >
+                    <option value="">状態：すべて</option>
+                    <option value="有効">有効</option>
+                    <option value="無効">無効</option>
+                  </select>
+                  <button
+                    type="button"
+                    id="clearAccountFiltersBtn"
+                    class="btn btn-secondary filter-action-btn"
+                  >
+                    クリア
+                  </button>
+                </div>
+                <div id="accountTableSummary" class="table-summary"></div>
+                <div class="table-wrap">
+                  <table class="table accounts-table">
+                    <thead>
+                      <tr>
+                        <th>年度</th>
+                        <th>期生</th>
+                        <th>役割</th>
+                        <th>ユーザー名</th>
+                        <th>ユーザーID</th>
+                        <th>パスワード</th>
+                        <th>最終ログイン</th>
+                        <th>状態</th>
+                        <th>編集</th>
+                        <th>保存</th>
+                        <th>削除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="accountsTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 権限管理 -->
+              <section id="view-roles" class="view-section hidden">
+                <h2 class="page-title">権限管理</h2>
+                <p class="page-subtitle">role ごとの利用権限を管理します。</p>
+                <div id="roleActionStatus" class="action-status hidden"></div>
+                <div class="table-wrap">
+                  <table class="table roles-table">
+                    <thead>
+                      <tr>
+                        <th>役割</th>
+                        <th>種別</th>
+                        <th>人数</th>
+                        <th>Scorebook</th>
+                        <th>Learning</th>
+                        <th>Mental</th>
+                        <th>編集</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rolesTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 期生管理 -->
+              <section id="view-generations" class="view-section hidden">
+                <h2 class="page-title">期生管理</h2>
+                <p class="page-subtitle">チームの期生情報を管理します。</p>
+                <div
+                  id="generationActionStatus"
+                  class="action-status hidden"
+                ></div>
+
+                <div
+                  class="section-actions section-actions-top generation-actions-top"
+                >
+                  <button
+                    type="button"
+                    id="openGenerationCreateBtn"
+                    class="btn btn-primary"
+                  >
+                    新規追加
+                  </button>
+                </div>
+
+                <div id="generationTableSummary" class="table-summary"></div>
+                <div class="table-wrap">
+                  <table class="table generations-table">
+                    <thead>
+                      <tr>
+                        <th>期生</th>
+                        <th>入学年度</th>
+                        <th>卒業年度</th>
+                        <th>所属人数</th>
+                        <th>退部人数</th>
+                        <th>休部人数</th>
+                        <th>状態</th>
+                        <th>編集</th>
+                        <th>保存</th>
+                        <th>削除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="generationsTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- シーズン管理 -->
+              <section id="view-seasons" class="view-section hidden">
+                <h2 class="page-title">シーズン管理</h2>
+                <p class="page-subtitle">チームのシーズン情報を管理します。</p>
+                <div id="seasonActionStatus" class="action-status hidden"></div>
+
+                <div
+                  class="section-actions section-actions-top section-actions-top-right"
+                >
+                  <button
+                    type="button"
+                    id="openSeasonCreateBtn"
+                    class="btn btn-primary"
+                  >
+                    新規追加
+                  </button>
+                </div>
+
+                <div id="seasonTableSummary" class="table-summary"></div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>シーズン名</th>
+                        <th>年度</th>
+                        <th>開始日</th>
+                        <th>終了日</th>
+                        <th>該当期生</th>
+                        <th>所属人数</th>
+                        <th>退部人数</th>
+                        <th>休部人数</th>
+                        <th>状態</th>
+                        <th>編集</th>
+                        <th>削除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="seasonsTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 利用アプリ設定 -->
+              <section id="view-apps" class="view-section hidden">
+                <h2 class="page-title">利用アプリ設定</h2>
+                <div id="appsActionStatus" class="action-status hidden"></div>
+
+                <div class="app-kpi-grid">
+                  <article class="app-kpi-card" data-app-key="physical">
+                    <div class="app-kpi-card-head">
+                      <div class="app-kpi-card-title">
+                        フィジカル管理システム
+                      </div>
+                      <label class="switch-label app-kpi-switch">
+                        <input id="appPhysical" type="checkbox" />
+                        <span>利用する</span>
+                      </label>
+                    </div>
+                    <div class="app-kpi-card-value">フィジカル管理</div>
+                    <div class="app-kpi-card-sub">
+                      日々の身体状態やコンディションの管理を行います
+                    </div>
+                  </article>
+
+                  <article class="app-kpi-card" data-app-key="mental">
+                    <div class="app-kpi-card-head">
+                      <div class="app-kpi-card-title">WinX-Mental</div>
+                      <label class="switch-label app-kpi-switch">
+                        <input id="appMental" type="checkbox" />
+                        <span>利用する</span>
+                      </label>
+                    </div>
+                    <div class="app-kpi-card-value">メンタル管理</div>
+                    <div class="app-kpi-card-sub">状態把握と振り返りを管理</div>
+                  </article>
+
+                  <article class="app-kpi-card" data-app-key="learning">
+                    <div class="app-kpi-card-head">
+                      <div class="app-kpi-card-title">WinX-Learning</div>
+                      <label class="switch-label app-kpi-switch">
+                        <input id="appLearning" type="checkbox" />
+                        <span>利用する</span>
+                      </label>
+                    </div>
+                    <div class="app-kpi-card-value">学習管理</div>
+                    <div class="app-kpi-card-sub">
+                      知識習得と理解度確認を管理
+                    </div>
+                  </article>
+
+                  <article class="app-kpi-card" data-app-key="scorebook">
+                    <div class="app-kpi-card-head">
+                      <div class="app-kpi-card-title">WinX-Scorebook</div>
+                      <label class="switch-label app-kpi-switch">
+                        <input id="appScorebook" type="checkbox" />
+                        <span>利用する</span>
+                      </label>
+                    </div>
+                    <div class="app-kpi-card-value">試合記録・分析</div>
+                    <div class="app-kpi-card-sub">
+                      スコア入力と振り返り分析を管理
+                    </div>
+                  </article>
+                </div>
+
+                <div class="section-actions">
+                  <button
+                    type="button"
+                    id="saveAppsBtn"
+                    class="btn btn-primary"
+                  >
+                    保存
+                  </button>
+                </div>
+              </section>
+
+              <!-- お知らせ情報 -->
+              <section id="view-notices" class="view-section hidden">
+                <h2 class="page-title">お知らせ情報</h2>
+                <p class="page-subtitle">
+                  チーム向けの運用メッセージを管理します。
+                </p>
+                <div id="noticeActionStatus" class="action-status hidden"></div>
+
+                <div
+                  class="section-actions section-actions-top section-actions-top-right"
+                >
+                  <button
+                    type="button"
+                    id="openNoticeCreateBtn"
+                    class="btn btn-primary"
+                  >
+                    新規追加
+                  </button>
+                </div>
+
+                <div id="noticeTableSummary" class="table-summary"></div>
+                <div class="table-wrap">
+                  <table class="table notices-table">
+                    <thead>
+                      <tr>
+                        <th>投稿日</th>
+                        <th>タイトル</th>
+                        <th>本文</th>
+                        <th>レベル</th>
+                        <th>対象</th>
+                        <th>状態</th>
+                        <th>編集</th>
+                        <th>削除</th>
+                      </tr>
+                    </thead>
+                    <tbody id="noticesTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 自分の情報 -->
+              <section id="view-my-account" class="view-section hidden">
+                <h2 class="page-title">自分の情報</h2>
+                <div class="card">
+                  <div id="myAccountInfo" class="info-list"></div>
+                </div>
+              </section>
+
+              <!-- メンバー編集モーダル -->
+              <div id="memberEditModal" class="modal hidden">
+                <div
+                  class="modal-backdrop"
+                  data-close-modal="memberEditModal"
+                ></div>
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-header">
+                    <h3 id="memberEditModalTitle" class="modal-title">
+                      メンバー編集
+                    </h3>
+                    <button
+                      type="button"
+                      class="modal-close-btn"
+                      data-close-modal="memberEditModal"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <div class="modal-body">
+                    <form class="modal-form">
+                      <input type="hidden" id="memberEditIndex" />
+
+                      <div class="form-grid form-grid-2">
+                        <div class="form-row">
+                          <label for="memberEditType">区分</label>
+                          <select id="memberEditType" class="select">
+                            <option value="選手">選手</option>
+                            <option value="スタッフ">スタッフ</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditRole">ロール</label>
+                          <select id="memberEditRole" class="select"></select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditFullName">氏名</label>
+                          <input
+                            id="memberEditFullName"
+                            class="input"
+                            type="text"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditJerseyNumber">背番号</label>
+                          <input
+                            id="memberEditJerseyNumber"
+                            class="input"
+                            type="text"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditGeneration">期生</label>
+                          <select
+                            id="memberEditGeneration"
+                            class="select"
+                          ></select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditThrowingHand">利き腕</label>
+                          <select id="memberEditThrowingHand" class="select">
+                            <option value="">選択してください</option>
+                            <option value="右">右</option>
+                            <option value="左">左</option>
+                            <option value="両">両</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditBattingSide">利き打ち</label>
+                          <select id="memberEditBattingSide" class="select">
+                            <option value="">選択してください</option>
+                            <option value="右">右</option>
+                            <option value="左">左</option>
+                            <option value="両">両</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditPrimaryPosition"
+                            >主ポジション</label
+                          >
+                          <select id="memberEditPrimaryPosition" class="select">
+                            <option value="">選択してください</option>
+                            <option value="投手">投手</option>
+                            <option value="捕手">捕手</option>
+                            <option value="一塁">一塁</option>
+                            <option value="二塁">二塁</option>
+                            <option value="三塁">三塁</option>
+                            <option value="遊撃">遊撃</option>
+                            <option value="左翼">左翼</option>
+                            <option value="中堅">中堅</option>
+                            <option value="右翼">右翼</option>
+                            <option value="DP">DP</option>
+                            <option value="FP">FP</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditSecondaryPosition"
+                            >副ポジション</label
+                          >
+                          <select
+                            id="memberEditSecondaryPosition"
+                            class="select"
+                          >
+                            <option value="">選択してください</option>
+                            <option value="投手">投手</option>
+                            <option value="捕手">捕手</option>
+                            <option value="一塁">一塁</option>
+                            <option value="二塁">二塁</option>
+                            <option value="三塁">三塁</option>
+                            <option value="遊撃">遊撃</option>
+                            <option value="左翼">左翼</option>
+                            <option value="中堅">中堅</option>
+                            <option value="右翼">右翼</option>
+                            <option value="DP">DP</option>
+                            <option value="FP">FP</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="memberEditStatus">在籍状態</label>
+                          <select id="memberEditStatus" class="select">
+                            <option value="在籍">在籍</option>
+                            <option value="休部">休部</option>
+                            <option value="退部">退部</option>
+                            <option value="引退">引退</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row form-row-span-2">
+                          <label for="memberEditNote">備考</label>
+                          <textarea
+                            id="memberEditNote"
+                            class="textarea"
+                          ></textarea>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-close-modal="memberEditModal"
+                    >
+                      キャンセル
+                    </button>
+                    <button
+                      type="button"
+                      id="saveMemberEditBtn"
+                      class="btn btn-primary"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- チーム情報編集モーダル -->
+              <div id="teamEditModal" class="modal hidden">
+                <div
+                  class="modal-backdrop"
+                  data-close-modal="teamEditModal"
+                ></div>
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-header">
+                    <h3 id="teamEditModalTitle" class="modal-title">
+                      チーム情報編集
+                    </h3>
+                    <button
+                      type="button"
+                      class="modal-close-btn"
+                      data-close-modal="teamEditModal"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <div class="modal-body">
+                    <form class="modal-form">
+                      <div class="form-grid form-grid-2">
+                        <div class="form-row">
+                          <label for="teamEditName">チーム名</label>
+                          <input id="teamEditName" class="input" type="text" />
+                        </div>
+
+                        <div id="teamEditCodeRow" class="form-row">
+                          <label for="teamEditCode">チームコード</label>
+                          <input
+                            id="teamEditCode"
+                            class="input"
+                            type="text"
+                            disabled
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="teamEditSport">競技</label>
+                          <input id="teamEditSport" class="input" type="text" />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="teamEditFoundedYear">創設年</label>
+                          <input
+                            id="teamEditFoundedYear"
+                            class="input"
+                            type="number"
+                            placeholder="YYYY（任意）"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="teamEditPrefecture">都道府県</label>
+                          <select id="teamEditPrefecture" class="select">
+                            <option value="">選択してください</option>
+                            <option value="北海道">北海道</option>
+                            <option value="青森県">青森県</option>
+                            <option value="岩手県">岩手県</option>
+                            <option value="宮城県">宮城県</option>
+                            <option value="秋田県">秋田県</option>
+                            <option value="山形県">山形県</option>
+                            <option value="福島県">福島県</option>
+                            <option value="茨城県">茨城県</option>
+                            <option value="栃木県">栃木県</option>
+                            <option value="群馬県">群馬県</option>
+                            <option value="埼玉県">埼玉県</option>
+                            <option value="千葉県">千葉県</option>
+                            <option value="東京都">東京都</option>
+                            <option value="神奈川県">神奈川県</option>
+                            <option value="新潟県">新潟県</option>
+                            <option value="富山県">富山県</option>
+                            <option value="石川県">石川県</option>
+                            <option value="福井県">福井県</option>
+                            <option value="山梨県">山梨県</option>
+                            <option value="長野県">長野県</option>
+                            <option value="岐阜県">岐阜県</option>
+                            <option value="静岡県">静岡県</option>
+                            <option value="愛知県">愛知県</option>
+                            <option value="三重県">三重県</option>
+                            <option value="滋賀県">滋賀県</option>
+                            <option value="京都府">京都府</option>
+                            <option value="大阪府">大阪府</option>
+                            <option value="兵庫県">兵庫県</option>
+                            <option value="奈良県">奈良県</option>
+                            <option value="和歌山県">和歌山県</option>
+                            <option value="鳥取県">鳥取県</option>
+                            <option value="島根県">島根県</option>
+                            <option value="岡山県">岡山県</option>
+                            <option value="広島県">広島県</option>
+                            <option value="山口県">山口県</option>
+                            <option value="徳島県">徳島県</option>
+                            <option value="香川県">香川県</option>
+                            <option value="愛媛県">愛媛県</option>
+                            <option value="高知県">高知県</option>
+                            <option value="福岡県">福岡県</option>
+                            <option value="佐賀県">佐賀県</option>
+                            <option value="長崎県">長崎県</option>
+                            <option value="熊本県">熊本県</option>
+                            <option value="大分県">大分県</option>
+                            <option value="宮崎県">宮崎県</option>
+                            <option value="鹿児島県">鹿児島県</option>
+                            <option value="沖縄県">沖縄県</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="teamEditCity">市町村</label>
+                          <input id="teamEditCity" class="input" type="text" />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="teamEditCategory">カテゴリ</label>
+                          <select id="teamEditCategory" class="select">
+                            <option value="">選択してください</option>
+                            <option value="小学生">小学生</option>
+                            <option value="中学生">中学生</option>
+                            <option value="高校">高校</option>
+                            <option value="大学">大学</option>
+                            <option value="社会人">社会人</option>
+                            <option value="クラブ">クラブ</option>
+                            <option value="実業団">実業団</option>
+                            <option value="その他">その他</option>
+                          </select>
+                        </div>
+
+                        <div id="teamEditStatusRow" class="form-row">
+                          <label for="teamEditStatus">状態</label>
+                          <select id="teamEditStatus" class="select">
+                            <option value="有効">有効</option>
+                            <option value="無効">無効</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row form-row-span-2">
+                          <label for="teamEditNote">備考</label>
+                          <textarea
+                            id="teamEditNote"
+                            class="textarea"
+                          ></textarea>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-close-modal="teamEditModal"
+                    >
+                      キャンセル
+                    </button>
+                    <button
+                      type="button"
+                      id="saveTeamEditBtn"
+                      class="btn btn-primary"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 権限編集モーダル -->
+              <div id="roleEditModal" class="modal hidden">
+                <div
+                  class="modal-backdrop"
+                  data-close-modal="roleEditModal"
+                ></div>
+                <div class="modal-dialog">
+                  <div class="modal-header">
+                    <h3 id="roleEditModalTitle" class="modal-title">
+                      権限編集
+                    </h3>
+                    <button
+                      type="button"
+                      class="modal-close-btn"
+                      data-close-modal="roleEditModal"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <div class="modal-body">
+                    <form class="modal-form">
+                      <input type="hidden" id="roleEditRoleCode" />
+
+                      <div class="form-row">
+                        <label for="roleEditName">役割</label>
+                        <input
+                          id="roleEditName"
+                          class="input"
+                          type="text"
+                          disabled
+                        />
+                      </div>
+
+                      <div class="form-row">
+                        <label for="roleEditType">種別</label>
+                        <input
+                          id="roleEditType"
+                          class="input"
+                          type="text"
+                          disabled
+                        />
+                      </div>
+
+                      <div class="form-row">
+                        <label for="roleEditScorebook">Scorebook</label>
+                        <select id="roleEditScorebook" class="select">
+                          <option value="全権限">全権限</option>
+                          <option value="編集可">編集可</option>
+                          <option value="閲覧">閲覧</option>
+                          <option value="自分のみ">自分のみ</option>
+                          <option value="-">-</option>
+                        </select>
+                      </div>
+
+                      <div class="form-row">
+                        <label for="roleEditLearning">Learning</label>
+                        <select id="roleEditLearning" class="select">
+                          <option value="全権限">全権限</option>
+                          <option value="編集可">編集可</option>
+                          <option value="閲覧">閲覧</option>
+                          <option value="自分のみ">自分のみ</option>
+                          <option value="-">-</option>
+                        </select>
+                      </div>
+
+                      <div class="form-row">
+                        <label for="roleEditMental">Mental</label>
+                        <select id="roleEditMental" class="select">
+                          <option value="全権限">全権限</option>
+                          <option value="編集可">編集可</option>
+                          <option value="閲覧">閲覧</option>
+                          <option value="自分のみ">自分のみ</option>
+                          <option value="-">-</option>
+                        </select>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-close-modal="roleEditModal"
+                    >
+                      キャンセル
+                    </button>
+                    <button
+                      type="button"
+                      id="saveRoleEditBtn"
+                      class="btn btn-primary"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- シーズン編集モーダル -->
+              <div id="seasonEditModal" class="modal hidden">
+                <div
+                  class="modal-backdrop"
+                  data-close-modal="seasonEditModal"
+                ></div>
+                <div class="modal-dialog">
+                  <div class="modal-header">
+                    <h3 id="seasonEditModalTitle" class="modal-title">
+                      シーズン編集
+                    </h3>
+                    <button
+                      type="button"
+                      class="modal-close-btn"
+                      data-close-modal="seasonEditModal"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <div class="modal-body">
+                    <form class="modal-form">
+                      <input type="hidden" id="seasonEditIndex" />
+
+                      <div class="form-grid form-grid-2">
+                        <div class="form-row form-row-span-2">
+                          <label for="seasonEditName">シーズン名</label>
+                          <input
+                            id="seasonEditName"
+                            class="input"
+                            type="text"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="seasonEditYear">年度</label>
+                          <input
+                            id="seasonEditYear"
+                            class="input"
+                            type="number"
+                            placeholder="YYYY"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="seasonEditStatus">状態</label>
+                          <select id="seasonEditStatus" class="select">
+                            <option value="有効">有効</option>
+                            <option value="無効">無効</option>
+                          </select>
+                        </div>
+
+                        <div class="form-row">
+                          <label for="seasonEditStartDate">開始日</label>
+                          <input
+                            id="seasonEditStartDate"
+                            class="input"
+                            type="date"
+                          />
+                        </div>
+
+                        <div class="form-row">
+                          <label for="seasonEditEndDate">終了日</label>
+                          <input
+                            id="seasonEditEndDate"
+                            class="input"
+                            type="date"
+                          />
+                        </div>
+
+                        <div class="form-row form-row-span-2">
+                          <label>該当期生</label>
+                          <div
+                            id="seasonEditGenerationNames"
+                            class="season-generation-checklist"
+                          ></div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-close-modal="seasonEditModal"
+                    >
+                      キャンセル
+                    </button>
+                    <button
+                      type="button"
+                      id="saveSeasonEditBtn"
+                      class="btn btn-primary"
+                    >
+                      保存
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app-data.js"></script>
+    <script src="js/app-common.js"></script>
+    <script src="js/app-render.js"></script>
+    <script src="js/app-modals.js"></script>
+    <script src="js/app-events.js"></script>
+    <script src="js/app-main.js"></script>
+  </body>
+</html>
